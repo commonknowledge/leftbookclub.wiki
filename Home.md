@@ -1,16 +1,17 @@
-Welcome to the leftbookclub wiki!
+A guide for Left Book Club admin users.
 
-## Editing subscription products and shipping rates
+# Products and Prices
 
-### How do products show up on the website?
+### Which products show up on the website?
 
-Stripe products that have metadata `pickable: 1` are displayed on the frontend
+Stripe products that have metadata `pickable: 1` are displayed
 
-### How is the price of a product displayed?
+### Which prices are used?
 
-Name a price `basic` to have it displayed as the Product's basic price, otherwise the cheapest price will be used.
+- For display purposes, the cheapest active (i.e. not archived) price (or a price with the nickname "basic") is used
+- When a visitor selects their country, the site identifies which 'shipping zone' that refers to, and looks for the first active price with the `shipping` metadata set to that shipping zone code (e.g. "UK" or "ROW")
 
-### How are shipping rates applied?
+# Shipping zones
 
 When a customer selects their country, their Shipping Zone will be identified and they'll be sent to the relevant zone-specific price, if one has been marked.
 
