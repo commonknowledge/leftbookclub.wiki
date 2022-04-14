@@ -21,19 +21,9 @@ In Stripe, you must create zone-specific prices for products by adding `shipping
 
 # Shopify Book Products
 
-Books and other products must be made available to the website.
-
-The simplest way to do this is to set up a collection, such as "books" or "merch":
-
-Make a collection available
-Anchor link to section titled "Make a collection available", then:
-
-1. From your Shopify admin, go to Products and click Collections.
-2. From the Collections page, click the collection you want to make available.
-3. Next to SALES CHANNELS AND APPS click Manage.
-4. In the Sales channels and apps dialog box, select the box next to the name of your custom app.
-
-See [this Shopify guide](https://shopify.dev/custom-storefronts/tools/js-buy#step-2-make-your-products-and-collections-available) for more details.
+- Add books to the ["Members-only books" collection on Shopify](https://left-book-club-shop.myshopify.com/admin/collections/402936398057), and they will show up on the website.
+- (Remember to hide these books from the public shopify site by unchecking "Online Store" in the right-hand side bar)
+- Add data like ISBN, subtitle, authors in the product page > "metafields" section
 
 ### Technical
 
