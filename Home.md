@@ -33,8 +33,8 @@ Anchor link to section titled "Make a collection available", then:
 3. Next to SALES CHANNELS AND APPS click Manage.
 4. In the Sales channels and apps dialog box, select the box next to the name of your custom app.
 
-More info here: https://shopify.dev/custom-storefronts/tools/js-buy#step-2-make-your-products-and-collections-available
+See [this Shopify guide](https://shopify.dev/custom-storefronts/tools/js-buy#step-2-make-your-products-and-collections-available) for more details.
 
 ### Technical
 
-- We've installed a "custom app" in the Shopify store, that is responsible for the integegration: https://left-book-club-shop.myshopify.com/admin/apps/private/349095133417
+- There is [a custom app](https://left-book-club-shop.myshopify.com/admin/apps/private/349095133417) installed in the Shopify store, that is responsible for the integegration.
