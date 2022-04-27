@@ -15,9 +15,17 @@ Stripe products that have metadata `pickable: 1` are displayed
 
 When a customer selects their country, their Shipping Zone will be identified and they'll be sent to the relevant zone-specific price, if one has been marked.
 
-Add Shipping Zones via the admin panel, at `/admin/snippets/app/shippingzone/`. If no Shipping Zones are configured, all countries will default to "ROW" (Rest of World).
+Add Shipping Zones via the admin panel, at [`/admin/snippets/app/shippingzone/`](https://lbc-staging.fly.dev/admin/app/shippingzone/). If no Shipping Zones are configured, all countries will default to "ROW" (Rest of World).
 
-In Stripe, you must create zone-specific prices for products by adding `shipping` to the price metadata. For the shipping code `ROW`, add `shipping: ROW`. If no price for the zone can be found, the `basic` price will be used instead.
+Each shipping zone can have a rate that will be applied with each subscription.
+
+# Fulfilment
+
+To fulfil subscription members' book deliveries, you can export a list from this page: [`/admin/app/lbcsubscription/`](https://lbc-staging.fly.dev/admin/app/lbcsubscription/).
+
+You can filter by product and by subscription status.
+
+In the top right of the page, you can export a XLSX or CSV spreadsheet file based on the currently active filters.
 
 # Shopify Book Products
 
