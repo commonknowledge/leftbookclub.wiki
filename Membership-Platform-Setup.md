@@ -1,4 +1,6 @@
-### Migrating data from the old system
+### Syncing Stripe and user data
+
+#### Migrating user and membership data from the old website
 
 1. From the django admin app, use the "import" modeladmin action for the `app.user` model
 2. Shell into the server (`fly ssh console && cd app`)
@@ -33,23 +35,47 @@ ORDER BY giftsub.stripe_status, g.id;
 
 5. Import this CSV into the `app.LegacyGifts` model via the django admin panel. *The gifts will be immediately processed.*
 
-## CMS and ecosystem setup
+#### Configuring Stripe data sync
 
-1. Enable webhooks on Stripe dashboard, pointed to `/webhooks/stripe`, to relay Stripe events
-2. Perform a full initial download of Stripe data to populate the dj-stripe tables
+6. Enable webhooks on Stripe dashboard, pointed to `/stripe/webhook/`, to relay Stripe events, and update the `STRIPE_WEBHOOK_SECRET` environment variable accordingly
+7. Perform a full initial download of Stripe data to populate the dj-stripe tables
 
 ```
   poetry run python manage.py djstripe_sync_models Product Subscription Coupon
 ```
 
+### CMS setup
+
 3. In the CMS, configure `Membership Plans` and `Subscription Fees` pages. You can access them on the sidebar.
-  Membership Plans (like "Solidarity Membership") can be offered to visitors to subscribe, with one or more underlying Stripe Product (e.g. classic or contemporary books) and one or more Subscription Fees (e.g. £4 per month, £40 per year). Currently, the cheapest, most frequent monthly and annual prices
-  Plans can be displayed to visitors in a group of options (for example a plan picker page) and also via a full page for each plan.
-4. Also in the CMS, configure `Shipping Zones`. More info on the wiki
-4. Then configure the pre-created `app.HomePage`.
-  Use the `layout` section to add a `MembershipPlanBlock` to display a list of membership options, with buttons that will take them through the signup process.
-  Then use other blocks to create and update site copy. Other pages can be created in the same way using the `app.InformationPage`.
-  There is also a `BlogIndexPage` which can be used to create and display a blog roll, with a simpler full text layout.
-5. Configure Mailgun or another transactional ESP via the django-anymail package, which is configured in [`app.settings.production`](./app/settings/production.py).
-6. Configure Shopify via its dashboard using the `SHOPIFY_APP_API_SECRET` and `SHOPIFY_PRIVATE_APP_PASSWORD`. There is a Private App configured for the LBC on left-book-club-shop.myshopify.com/admin that is used for the integration. However, Private Apps are no longer creatable and will likely be deprecated, so new integrations with Shopify will require creating a Custom App and [integrating via OAuth](https://github.com/Shopify/shopify_python_api).
-7. Configure Mailchimp integration via Stripe webhooks, using a tool like Zapier or N8N. [More information and recommendations here.](https://github.com/commonknowledge/leftbookclub/issues/120#issuecomment-1114721244)
+  
+    Membership Plans (like "Solidarity Membership") can be offered to visitors to subscribe, with one or more underlying Stripe Product (e.g. classic or contemporary books) and one or more Subscription Fees (e.g. £4 per month, £40 per year). Currently, the cheapest, most frequent monthly and annual prices are displayed via the month/year picker buttons.
+    
+    Plans can be displayed to visitors in a group of options (for example a plan picker page) and also via a full page for each plan.
+4. Also in the CMS, configure `Shipping Zones`. [See full documentation.](https://github.com/commonknowledge/leftbookclub/wiki#shipping-zones)
+5. Then configure the pre-created `app.HomePage` with website content.
+  
+    Use the `layout` section to add a `MembershipPlanBlock` to display a list of membership options, with buttons that will take them through the signup process.
+  
+    Then use other blocks to create and update site copy. Other pages can be created in the same way using the `app.InformationPage`.
+  
+    There is also a `BlogIndexPage` which can be used to create and display a blog roll, with a simpler full text layout.
+
+### Shopify setup
+
+1. Create book products and ensure they are:
+    - Available to the `Left Book Club Django App` channel via the sidebar, and
+    - Added to the `"Member-Only Books"` product collection. This collection's ID (numbers at end of url like `402936398057`) is saved in the app environment as `SHOPIFY_COLLECTION_ID`.
+2. Pull product data from this shopify collection into the Books section of the website / CMS by running the following shell command:
+```
+poetry run python manage.py sync_shopify_products
+```
+
+NB: There is a Private App configured for the LBC on left-book-club-shop.myshopify.com/admin that is used for the integration. However, Private Apps are no longer creatable and will likely be deprecated, so new integrations with Shopify will require creating a Custom App and [integrating via OAuth](https://github.com/Shopify/shopify_python_api).
+
+### App transactional Emails
+
+Configure Mailgun or another transactional ESP via the django-anymail package, which is configured in [`app.settings.production`](./app/settings/production.py).
+
+### Membership marketing Emails
+
+Configure Mailchimp integration via Stripe webhooks, using a tool like Zapier or N8N. [More information and recommendations here.](https://github.com/commonknowledge/leftbookclub/issues/120#issuecomment-1114721244)
