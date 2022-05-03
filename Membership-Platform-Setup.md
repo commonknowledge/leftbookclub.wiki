@@ -66,9 +66,16 @@ ORDER BY giftsub.stripe_status, g.id;
     - Available to the `Left Book Club Django App` channel via the sidebar, and
     - Added to the `"Member-Only Books"` product collection. This collection's ID (numbers at end of url like `402936398057`) is saved in the app environment as `SHOPIFY_COLLECTION_ID`.
 2. Pull product data from this shopify collection into the Books section of the website / CMS by running the following shell command:
+
 ```
 poetry run python manage.py sync_shopify_products
 ```
+
+3. You can now set a Featured Content > Book of the Month via the CMS sidebar.
+
+    Books will automatically display in the `/books` page, with their own web page for full details and purchasing via Shopify Checkout. All product data, imagery and copy is stored in Shopify.
+
+    Books can also be displayed as a featured book or grid of books, on the home page and other pages.
 
 NB: There is a Private App configured for the LBC on left-book-club-shop.myshopify.com/admin that is used for the integration. However, Private Apps are no longer creatable and will likely be deprecated, so new integrations with Shopify will require creating a Custom App and [integrating via OAuth](https://github.com/Shopify/shopify_python_api).
 
@@ -79,3 +86,7 @@ Configure Mailgun or another transactional ESP via the django-anymail package, w
 ### Membership marketing Emails
 
 Configure Mailchimp integration via Stripe webhooks, using a tool like Zapier or N8N. [More information and recommendations here.](https://github.com/commonknowledge/leftbookclub/issues/120#issuecomment-1114721244)
+
+### Running your membership
+
+- Fulfill monthly book deliveries: [full documentation](https://github.com/commonknowledge/leftbookclub/wiki#fulfilment)
