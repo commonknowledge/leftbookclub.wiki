@@ -35,7 +35,12 @@ LEFT JOIN subscriptions recipientsub ON recipientsub.user_id = recipients.id
 ORDER BY giftsub.stripe_status, g.id;
 ```
 
-5. Import this CSV into the `app.LegacyGifts` model via the django admin panel. *The gifts will be immediately processed.*
+5. Import this CSV into the `app.LegacyGifts` model via the django admin panel
+6. Run the following to generate gift subscriptions and add metadata required for correct gift subscription functioning:
+
+```bash
+poetry run python manage.py  sync_legacy_gifts_with_stripe
+```
 
 #### Configuring Stripe data sync
 
