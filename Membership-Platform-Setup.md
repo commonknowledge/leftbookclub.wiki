@@ -61,6 +61,7 @@ ORDER BY giftsub.stripe_status, g.id;
     Then use other blocks to create and update site copy. Other pages can be created in the same way using the `app.InformationPage`.
   
     There is also a `BlogIndexPage` which can be used to create and display a blog roll, with a simpler full text layout.
+6. Finally, configure the Main Menu and Flat Menu (Footer) via `settings > menus` in the CMS.
 
 ### Shopify setup
 
