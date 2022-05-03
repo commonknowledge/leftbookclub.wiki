@@ -87,6 +87,10 @@ Configure Mailgun or another transactional ESP via the django-anymail package, w
 
 Configure Mailchimp integration via Stripe webhooks, using a tool like Zapier or N8N. [More information and recommendations here.](https://github.com/commonknowledge/leftbookclub/issues/120#issuecomment-1114721244)
 
+### Product analytics
+
+Posthog.com has been installed to provide detailed product analytics and session recordings.
+
 ### Running your membership
 
 - Fulfill monthly book deliveries: [full documentation](https://github.com/commonknowledge/leftbookclub/wiki#fulfilment)
