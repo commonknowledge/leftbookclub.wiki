@@ -1,3 +1,5 @@
+For server, database and hosting setup, see [this page](https://github.com/commonknowledge/leftbookclub/wiki/Server-info).
+
 ### Syncing Stripe and user data
 
 #### Migrating user and membership data from the old website
