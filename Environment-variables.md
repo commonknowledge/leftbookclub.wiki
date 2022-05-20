@@ -6,12 +6,8 @@ AWS_S3_REGION_NAME
 AWS_SECRET_ACCESS_KEY              
 AWS_STORAGE_BUCKET_NAME  
 # e.g. https://....          
-BASE_URL                           
-DATABASE_URL                       
-DJSTRIPE_WEBHOOK_SECRET            
-MAILGUN_API_KEY                    
-MAILGUN_API_URL                    
-MAILGUN_SENDER_DOMAIN              
+BASE_URL                                                
+DJSTRIPE_WEBHOOK_SECRET           
 MEDIA_URL                          
 SECRET_KEY                         
 SHOPIFY_APP_API_SECRET             
@@ -22,10 +18,26 @@ STRIPE_LIVE_SECRET_KEY
 STRIPE_TEST_PUBLIC_KEY             
 STRIPE_TEST_SECRET_KEY             
 STRIPE_WEBHOOK_SECRET       
+MAILCHIMP_API_KEY
+MAILCHIMP_SERVER_PREFIX
+MAILCHIMP_LIST_ID
 
-# Optional       
-POSTHOG_PUBLIC_TOKEN               
-SENTRY_DSN                         
+# Optional                   
+MAILGUN_API_KEY                    
+MAILGUN_API_URL                    
+MAILGUN_SENDER_DOMAIN   
+POSTHOG_PUBLIC_TOKEN        
+POSTHOG_URL
+GOOGLE_TRACKING_ID
+SENTRY_DSN     
+SENTRY_ORG_SLUG
+SENTRY_PROJECT_ID            
+FACEBOOK_PIXEL        
 WAGTAILTRANSFER_SECRET_KEY         
 WAGTAILTRANSFER_SECRET_KEY_STAGING 
+
+# Automatically filled
+DATABASE_URL
+FLY_APP_NAME
+GIT_SHA     
 ```
