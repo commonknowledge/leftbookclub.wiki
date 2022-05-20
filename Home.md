@@ -1,15 +1,9 @@
 A guide for Left Book Club admin users.
 
-# Membership Subscription Products/Prices
+# Plans, prices and products
 
-### Which products show up on the website?
-
-Stripe products that have metadata `pickable: 1` are displayed
-
-### Which prices are used?
-
-- For display purposes, the cheapest active (i.e. not archived) price (or a price with the nickname "basic") is used
-- When a visitor selects their country, the site identifies which 'shipping zone' that refers to, and looks for the first active price with the `shipping` metadata set to that shipping zone code (e.g. "UK" or "ROW")
+- You can create membership plans here: https://leftbookclub.com/admin/app/membershipplanpage/
+- Within the prices specified for a plan via Wagtail, you can attach the Stripe product or products plural that can be signed up for. These Stripe products will be listed on the plan page for selection by the user.
 
 # Shipping zones
 
@@ -29,10 +23,10 @@ In the top right of the page, you can export a XLSX or CSV spreadsheet file base
 
 # Shopify Book Products
 
-- Add books to the ["Members-only books" collection on Shopify](https://left-book-club-shop.myshopify.com/admin/collections/402936398057), and they will show up on the website.
-- (Remember to hide these books from the public shopify site by unchecking "Online Store" in the right-hand side bar)
+- Add books to the ["Members-only books" collection on Shopify](https://left-book-club-shop.myshopify.com/admin/collections/402936398057)
+- Ensure they are available to the `Django` shopping channel.
+- Ensure they have a `type` so that the right book shows up for visitors when they sign up for a series-specific membership plan
+
+You might also want to:
+- Hide these books from the public shopify site by unchecking "Online Store" in the right-hand side bar
 - Add data like ISBN, subtitle, authors in the product page > "metafields" section
-
-### Technical
-
-- There is [a custom app](https://left-book-club-shop.myshopify.com/admin/apps/private/349095133417) installed in the Shopify store, that is responsible for the integegration.
