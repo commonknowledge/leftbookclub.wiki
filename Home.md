@@ -4,6 +4,7 @@ A guide for Left Book Club admin users.
 
 - You can create membership plans here: https://leftbookclub.com/admin/app/membershipplanpage/
 - Within the prices specified for a plan via Wagtail, you can attach the Stripe product or products plural that can be signed up for. These Stripe products will be listed on the plan page for selection by the user.
+- The right book can be displayed in checkout by adding a `book_types` metadata record for Stripe products that corresponds to the Shopify book types (`classic`, `contemporary`). If the user has selected a stipe product with `book_types` set (i.e. the Classics or Contemporary products), it will look for the most recent Shopify book for that type. If the stripe product doesn't have a book_types set, then it will just pull in the most recent Shopify book without filtering by type (i.e. Solidarity, All Books).
 
 # Shipping zones
 
@@ -25,7 +26,7 @@ In the top right of the page, you can export a XLSX or CSV spreadsheet file base
 
 - Add books to the ["Members-only books" collection on Shopify](https://left-book-club-shop.myshopify.com/admin/collections/402936398057)
 - Ensure they are available to the `Django` shopping channel.
-- Ensure they have a `type` so that the right book shows up for visitors when they sign up for a series-specific membership plan
+- Ensure they have a `type` and then, in the Stripe product database, add a `book_types` metadata record that corresponds so that if the user has selected a stipe product with book_types set (i.e. the Classics or Contemporary products), it will look for the most recent Shopify book for that type. If the stripe product doesn't have a book_types set, then it will just pull in the most recent Shopify book without filtering by type.
 
 You might also want to:
 - Hide these books from the public shopify site by unchecking "Online Store" in the right-hand side bar
