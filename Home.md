@@ -1,5 +1,7 @@
 A guide for Left Book Club admin users.
 
+Status page: https://status.leftbookclub.com/status/leftbookclub
+
 # Plans, prices and products
 
 - You can create membership plans here: https://leftbookclub.com/admin/app/membershipplanpage/
